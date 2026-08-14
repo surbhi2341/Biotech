@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NUCLEA — Engineering the Language of Life</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0B1210;
+  --ink-soft:#0F1D19;
+  --paper:#F2EFE5;
+  --paper-dim:#E7E3D5;
+  --teal:#123832;
+  --teal-light:#1B4F46;
+  --cyan:#4CE0B3;
+  --cyan-dim:#2E8F71;
+  --amber:#E8A33D;
+  --muted:#8A968F;
+  --muted-dark:#5C6862;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--ink);
+  color:var(--paper);
+  font-family:'Inter',sans-serif;
+  font-weight:400;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--cyan);color:var(--ink);}
+a{color:inherit;text-decoration:none;}
+img,svg{display:block;max-width:100%;}
+.eyebrow{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:.72rem;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--cyan);
+  display:flex;
+  align-items:center;
+  gap:.6rem;
+}
+.eyebrow::before{
+  content:'';
+  width:20px;height:1px;background:var(--cyan);
+  display:inline-block;
+}
+h1,h2,h3{
+  font-family:'Fraunces',serif;
+  font-weight:500;
+  line-height:1.05;
+  letter-spacing:-.01em;
+}
+.container{
+  max-width:1240px;
+  margin:0 auto;
+  padding:0 5vw;
+}
+@media(min-width:1400px){.container{padding:0 6rem;}}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease), transform .9s var(--ease);}
+.reveal.in{opacity:1;transform:translateY(0);}
+.reveal-stagger > *{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease), transform .8s var(--ease);}
+.reveal-stagger.in > *{opacity:1;transform:translateY(0);}
+.reveal-stagger.in > *:nth-child(1){transition-delay:0s}
+.reveal-stagger.in > *:nth-child(2){transition-delay:.09s}
+.reveal-stagger.in > *:nth-child(3){transition-delay:.18s}
+.reveal-stagger.in > *:nth-child(4){transition-delay:.27s}
+.reveal-stagger.in > *:nth-child(5){transition-delay:.36s}
+.reveal-stagger.in > *:nth-child(6){transition-delay:.45s}
+
+/* ---------- nav ---------- */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.6rem 5vw;
+  mix-blend-mode:difference;
+}
+.logo{
+  font-family:'Fraunces',serif;font-weight:500;font-size:1.15rem;letter-spacing:.02em;
+  display:flex;align-items:center;gap:.5rem;
+}
+.logo-mark{width:9px;height:9px;border-radius:50%;background:var(--cyan);}
+.nav-links{display:flex;gap:2.4rem;font-size:.85rem;letter-spacing:.01em;}
+.nav-links a{opacity:.8;transition:opacity .3s;position:relative;}
+.nav-links a:hover{opacity:1;}
+.nav-cta{
+  font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.08em;
+  border:1px solid rgba(242,239,229,.35);padding:.55rem 1.1rem;border-radius:2px;
+  text-transform:uppercase;transition:all .35s var(--ease);
+}
+.nav-cta:hover{background:var(--paper);color:var(--ink);border-color:var(--paper);}
+.nav-toggle{display:none;background:none;border:0;color:var(--paper);font-size:1.4rem;cursor:pointer;}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;min-height:100vh;display:flex;align-items:center;
+  padding-top:6rem;overflow:hidden;
+}
+.hero-grid{
+  display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center;width:100%;
+}
+.hero-kicker{margin-bottom:1.6rem;}
+.hero h1{
+  font-size:clamp(2.6rem,5.4vw,4.6rem);
+  color:var(--paper);
+}
+.hero h1 em{font-style:italic;color:var(--cyan);font-weight:400;}
+.hero p.lede{
+  margin-top:1.6rem;max-width:34rem;font-size:1.08rem;line-height:1.7;color:var(--muted);
+}
+.hero-actions{display:flex;align-items:center;gap:1.6rem;margin-top:2.6rem;}
+.btn-primary{
+  background:var(--cyan);color:var(--ink);font-weight:500;font-size:.9rem;
+  padding:1rem 1.8rem;border-radius:2px;display:inline-flex;align-items:center;gap:.6rem;
+  transition:transform .4s var(--ease), background .4s;
+}
+.btn-primary:hover{transform:translateY(-2px);background:#63EABF;}
+.btn-ghost{
+  font-family:'IBM Plex Mono',monospace;font-size:.78rem;letter-spacing:.05em;
+  color:var(--paper);display:inline-flex;align-items:center;gap:.5rem;
+  border-bottom:1px solid rgba(242,239,229,.3);padding-bottom:2px;
+  transition:border-color .3s;
+}
+.btn-ghost:hover{border-color:var(--paper);}
+.hero-stats{display:flex;gap:2.6rem;margin-top:4rem;padding-top:2rem;border-top:1px solid rgba(242,239,229,.12);}
+.hero-stats div span{display:block;}
+.hero-stats .num{font-family:'IBM Plex Mono',monospace;font-size:1.5rem;color:var(--cyan);}
+.hero-stats .lbl{font-size:.72rem;color:var(--muted);margin-top:.3rem;letter-spacing:.02em;}
+
+.helix-wrap{position:relative;height:640px;display:flex;align-items:center;justify-content:center;}
+.helix-wrap svg{width:100%;height:100%;overflow:visible;}
+.scroll-cue{
+  position:absolute;bottom:2.2rem;left:5vw;display:flex;align-items:center;gap:.7rem;
+  font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.1em;color:var(--muted);
+  text-transform:uppercase;
+}
+.scroll-line{width:1px;height:40px;background:linear-gradient(var(--cyan),transparent);animation:scrollmove 2s infinite;}
+@keyframes scrollmove{0%{transform:scaleY(0);transform-origin:top;}50%{transform:scaleY(1);transform-origin:top;}51%{transform-origin:bottom;}100%{transform:scaleY(0);transform-origin:bottom;}}
+
+/* ---------- section shared ---------- */
+section{position:relative;padding:9rem 0;}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:3rem;margin-bottom:4.5rem;flex-wrap:wrap;}
+.section-head h2{font-size:clamp(2rem,3.4vw,2.9rem);max-width:32rem;}
+.section-head .sub{max-width:22rem;color:var(--muted);font-size:.98rem;line-height:1.7;}
+.on-paper{background:var(--paper);color:var(--ink);}
+.on-paper .eyebrow{color:var(--teal-light);}
+.on-paper .eyebrow::before{background:var(--teal-light);}
+.on-paper .section-head .sub{color:var(--muted-dark);}
+
+/* ---------- about ---------- */
+.about-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:5vw;align-items:start;}
+.about-visual{position:relative;aspect-ratio:4/5;border:1px solid rgba(11,18,16,.12);border-radius:4px;overflow:hidden;background:linear-gradient(160deg,#123832,#0B1210);}
+.about-visual svg{width:100%;height:100%;}
+.about-copy p{font-size:1.12rem;line-height:1.85;color:var(--ink);max-width:34rem;}
+.about-copy p + p{margin-top:1.4rem;color:var(--muted-dark);font-size:1.02rem;}
+.about-list{margin-top:2.6rem;display:grid;grid-template-columns:1fr 1fr;gap:1.6rem 2rem;}
+.about-list div{border-top:1px solid rgba(11,18,16,.15);padding-top:1rem;}
+.about-list .num{font-family:'IBM Plex Mono',monospace;font-size:.75rem;color:var(--teal-light);}
+.about-list h4{font-family:'Inter';font-weight:500;font-size:1rem;margin-top:.5rem;}
+.about-list p{font-size:.88rem;color:var(--muted-dark);margin-top:.4rem;line-height:1.5;}
+
+/* ---------- technology / pipeline ---------- */
+.pipeline{display:flex;flex-direction:column;border-top:1px solid rgba(242,239,229,.12);}
+.pipe-row{
+  display:grid;grid-template-columns:.5fr 3fr 3fr 2fr;gap:2rem;align-items:center;
+  padding:2.4rem 0;border-bottom:1px solid rgba(242,239,229,.12);
+  transition:background .4s;
+}
+.pipe-row:hover{background:rgba(76,224,179,.04);}
+.pipe-seq{font-family:'IBM Plex Mono',monospace;color:var(--muted);font-size:.85rem;}
+.pipe-title{font-family:'Fraunces',serif;font-size:1.5rem;font-weight:500;}
+.pipe-desc{color:var(--muted);font-size:.95rem;line-height:1.65;max-width:28rem;}
+.pipe-tag{justify-self:end;font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--cyan);border:1px solid rgba(76,224,179,.35);padding:.4rem .8rem;border-radius:2px;white-space:nowrap;}
+
+/* ---------- capabilities ---------- */
+.cap-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(11,18,16,.12);border:1px solid rgba(11,18,16,.12);}
+.cap-card{background:var(--paper);padding:2.6rem 2.2rem;position:relative;transition:background .4s;min-height:260px;display:flex;flex-direction:column;justify-content:space-between;}
+.cap-card:hover{background:#EAE6D8;}
+.cap-icon{width:38px;height:38px;}
+.cap-card h3{font-size:1.25rem;margin-top:1.6rem;}
+.cap-card p{font-size:.9rem;color:var(--muted-dark);margin-top:.7rem;line-height:1.6;}
+
+/* ---------- stats / impact ---------- */
+.impact{background:var(--teal);position:relative;overflow:hidden;}
+.impact::before{
+  content:'';position:absolute;inset:0;
+  background-image:radial-gradient(circle at 1px 1px, rgba(242,239,229,.07) 1px, transparent 0);
+  background-size:26px 26px;
+}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:3rem;position:relative;}
+.stat-item .num{font-family:'Fraunces',serif;font-size:clamp(2.6rem,4.6vw,4rem);font-weight:400;color:var(--paper);display:flex;align-items:baseline;}
+.stat-item .unit{font-family:'IBM Plex Mono',monospace;font-size:1.1rem;color:var(--cyan);margin-left:.2rem;}
+.stat-item .lbl{margin-top:.8rem;font-size:.85rem;color:rgba(242,239,229,.65);max-width:14rem;line-height:1.5;}
+
+/* ---------- final cta ---------- */
+.final-cta{text-align:center;padding:11rem 0;}
+.final-cta h2{font-size:clamp(2.4rem,6vw,5rem);max-width:50rem;margin:0 auto;}
+.final-cta h2 em{font-style:italic;color:var(--cyan);}
+.final-cta p{color:var(--muted);max-width:30rem;margin:1.6rem auto 0;font-size:1.05rem;}
+.final-actions{display:flex;justify-content:center;gap:1.6rem;margin-top:2.8rem;}
+
+footer{border-top:1px solid rgba(242,239,229,.12);padding:3.4rem 0 2.2rem;}
+.footer-grid{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2rem;}
+.footer-cols{display:flex;gap:4.5rem;flex-wrap:wrap;}
+.footer-col h5{font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem;}
+.footer-col a{display:block;font-size:.88rem;color:var(--paper);opacity:.75;margin-bottom:.6rem;transition:opacity .3s;}
+.footer-col a:hover{opacity:1;}
+.footer-bottom{margin-top:3rem;padding-top:1.6rem;border-top:1px solid rgba(242,239,229,.08);display:flex;justify-content:space-between;font-size:.75rem;color:var(--muted);flex-wrap:wrap;gap:1rem;}
+
+/* ---------- helix svg animation classes ---------- */
+.strand{transform-box:fill-box;transform-origin:center;}
+.rung{transition:opacity .3s;}
+
+/* reduced motion */
+@media (prefers-reduced-motion: reduce){
+  .reveal,.reveal-stagger > *{transition:none;opacity:1;transform:none;}
+  .scroll-line{animation:none;}
+}
+
+/* focus visibility */
+a:focus-visible,button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;}
+
+/* ---------- responsive ---------- */
+@media(max-width:1080px){
+  .hero-grid{grid-template-columns:1fr;}
+  .helix-wrap{height:420px;order:-1;}
+  .about-grid{grid-template-columns:1fr;}
+  .cap-grid{grid-template-columns:repeat(2,1fr);}
+  .stats-grid{grid-template-columns:repeat(2,1fr);row-gap:3rem;}
+  .pipe-row{grid-template-columns:.4fr 1fr;row-gap:.8rem;}
+  .pipe-desc{grid-column:2/3;}
+  .pipe-tag{grid-column:2/3;justify-self:start;}
+}
+@media(max-width:720px){
+  .nav-links{display:none;}
+  .nav-toggle{display:block;}
+  .hero-stats{flex-wrap:wrap;row-gap:1.6rem;}
+  .about-list{grid-template-columns:1fr;}
+  .cap-grid{grid-template-columns:1fr;}
+  .stats-grid{grid-template-columns:1fr;}
+  section{padding:6rem 0;}
+  .final-cta{padding:7rem 0;}
+  .final-actions{flex-direction:column;}
+  .footer-cols{gap:2.4rem;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo"><span class="logo-mark"></span>NUCLEA</div>
+  <div class="nav-links">
+    <a href="#about">Innovation</a>
+    <a href="#technology">Technology</a>
+    <a href="#capabilities">Capabilities</a>
+    <a href="#impact">Impact</a>
+  </div>
+  <a href="#contact" class="nav-cta">Partner with us</a>
+</nav>
+
+<header class="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="eyebrow reveal">Synthetic biology, engineered</div>
+      <h1 class="reveal">Life is a language.<br>We're writing <em>its next chapter</em>.</h1>
+      <p class="lede reveal">NUCLEA designs programmable biological systems — from gene circuits to protein therapeutics — turning decades of genomic research into medicines that reach patients faster.</p>
+      <div class="hero-actions reveal">
+        <a href="#contact" class="btn-primary">Start a collaboration →</a>
+        <a href="#technology" class="btn-ghost">See the platform ↓</a>
+      </div>
+      <div class="hero-stats reveal">
+        <div><span class="num">240+</span><span class="lbl">Active sequences<br>in the pipeline</span></div>
+        <div><span class="num">18</span><span class="lbl">Therapeutic programs<br>in development</span></div>
+        <div><span class="num">99.7%</span><span class="lbl">Assay prediction<br>accuracy</span></div>
+      </div>
+    </div>
+    <div class="helix-wrap" id="helixWrap">
+      <svg viewBox="0 0 420 640" id="heroHelix" aria-hidden="true">
+        <defs>
+          <linearGradient id="strandA" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#4CE0B3"/>
+            <stop offset="100%" stop-color="#1B4F46"/>
+          </linearGradient>
+          <linearGradient id="strandB" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#E8A33D"/>
+            <stop offset="100%" stop-color="#8A5A22"/>
+          </linearGradient>
+        </defs>
+        <g id="helixGroup"></g>
+      </svg>
+    </div>
+  </div>
+  <div class="scroll-cue"><span class="scroll-line"></span>Scroll to explore</div>
+</header>
+
+<section id="about" class="on-paper">
+  <div class="container about-grid">
+    <div class="about-visual reveal">
+      <svg viewBox="0 0 400 500" aria-hidden="true">
+        <defs>
+          <linearGradient id="petriGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#1B4F46"/>
+            <stop offset="100%" stop-color="#0B1210"/>
+          </linearGradient>
+        </defs>
+        <rect width="400" height="500" fill="url(#petriGrad)"/>
+        <g id="cellCluster" stroke="#4CE0B3" fill="none" stroke-width="1.1" opacity="0.85"></g>
+      </svg>
+    </div>
+    <div class="about-copy">
+      <div class="eyebrow reveal">01 — About Nuclea</div>
+      <h2 class="reveal" style="margin-top:1rem;font-size:clamp(1.9rem,3vw,2.6rem);">Biology, treated as a design problem</h2>
+      <p class="reveal">We believe the cell is the most sophisticated manufacturing system ever discovered — it just hasn't been given the right instructions yet. NUCLEA builds the computational and wet-lab tools to write those instructions precisely.</p>
+      <p class="reveal">Founded by geneticists and machine-learning researchers, our lab compresses the loop between hypothesis and validated therapy — replacing years of trial-and-error with simulation, synthesis, and rapid iteration in living systems.</p>
+      <div class="about-list reveal-stagger">
+        <div><div class="num">/ 01</div><h4>Model first</h4><p>Every candidate is simulated at the molecular level before it touches a bench.</p></div>
+        <div><div class="num">/ 02</div><h4>Wet-lab validated</h4><p>Automated assay lines confirm predictions against living cell cultures.</p></div>
+        <div><div class="num">/ 03</div><h4>Closed feedback loop</h4><p>Results retrain the models that generated them — the platform compounds.</p></div>
+        <div><div class="num">/ 04</div><h4>Built for scale</h4><p>Cloud-orchestrated pipelines run thousands of variants in parallel.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="technology">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2>The research pipeline, end to end</h2>
+      <p class="sub">Four connected stages take a genetic hypothesis from simulation to a validated, manufacturable therapeutic candidate.</p>
+    </div>
+    <div class="pipeline reveal-stagger" id="pipeline">
+      <div class="pipe-row">
+        <div class="pipe-seq">SEQ.01</div>
+        <div class="pipe-title">Sequence design</div>
+        <div class="pipe-desc">Generative models propose novel protein and gene-circuit sequences, scored against thousands of predicted binding and expression targets.</div>
+        <div class="pipe-tag">In silico</div>
+      </div>
+      <div class="pipe-row">
+        <div class="pipe-seq">SEQ.02</div>
+        <div class="pipe-title">Synthesis &amp; assembly</div>
+        <div class="pipe-desc">Automated DNA synthesis and cloning turns digital designs into physical constructs within 72 hours of approval.</div>
+        <div class="pipe-tag">Wet lab</div>
+      </div>
+      <div class="pipe-row">
+        <div class="pipe-seq">SEQ.03</div>
+        <div class="pipe-title">Cell-based screening</div>
+        <div class="pipe-desc">High-throughput assays measure expression, stability, and function across thousands of live cell variants in parallel.</div>
+        <div class="pipe-tag">Automated</div>
+      </div>
+      <div class="pipe-row">
+        <div class="pipe-seq">SEQ.04</div>
+        <div class="pipe-title">Candidate validation</div>
+        <div class="pipe-desc">Top performers move through toxicity, efficacy, and manufacturability review before entering formal development.</div>
+        <div class="pipe-tag">Pre-clinical</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="capabilities" class="on-paper">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2>What the platform does</h2>
+      <p class="sub">Four capabilities, one continuous system — shared across every program we run.</p>
+    </div>
+  </div>
+  <div class="container">
+    <div class="cap-grid reveal-stagger">
+      <div class="cap-card">
+        <svg class="cap-icon" viewBox="0 0 40 40" fill="none" stroke="#123832" stroke-width="1.4"><circle cx="20" cy="20" r="14"/><path d="M20 6a14 14 0 0 1 0 28M11 12c3 4 3 12 0 16M29 12c-3 4-3 12 0 16"/></svg>
+        <div>
+          <h3>Generative sequence design</h3>
+          <p>Diffusion and language models trained on curated proteomic data generate novel candidates with targeted function.</p>
+        </div>
+      </div>
+      <div class="cap-card">
+        <svg class="cap-icon" viewBox="0 0 40 40" fill="none" stroke="#123832" stroke-width="1.4"><rect x="7" y="7" width="10" height="10" rx="1"/><rect x="23" y="7" width="10" height="10" rx="1"/><rect x="7" y="23" width="10" height="10" rx="1"/><rect x="23" y="23" width="10" height="10" rx="1"/></svg>
+        <div>
+          <h3>High-throughput screening</h3>
+          <p>Robotic assay lines run 50,000+ live-cell tests per week, feeding results straight back into the model.</p>
+        </div>
+      </div>
+      <div class="cap-card">
+        <svg class="cap-icon" viewBox="0 0 40 40" fill="none" stroke="#123832" stroke-width="1.4"><path d="M6 30 14 14l6 8 6-14 8 22"/></svg>
+        <div>
+          <h3>Structural prediction</h3>
+          <p>Fold and stability modelling flags manufacturability risk before a single reagent is ordered.</p>
+        </div>
+      </div>
+      <div class="cap-card">
+        <svg class="cap-icon" viewBox="0 0 40 40" fill="none" stroke="#123832" stroke-width="1.4"><circle cx="14" cy="14" r="5"/><circle cx="27" cy="14" r="5"/><circle cx="20" cy="27" r="5"/><path d="M17 17l6 7M23 17l-6 7"/></svg>
+        <div>
+          <h3>Delivery engineering</h3>
+          <p>Lipid and viral-vector formulation work is run in parallel with sequence design, not after it.</p>
+        </div>
+      </div>
+      <div class="cap-card">
+        <svg class="cap-icon" viewBox="0 0 40 40" fill="none" stroke="#123832" stroke-width="1.4"><path d="M8 32V8h10l6 8V8h8v24"/></svg>
+        <div>
+          <h3>Regulatory-grade data</h3>
+          <p>Every experiment is logged to audit-ready standards from day one, cutting months from filing prep.</p>
+        </div>
+      </div>
+      <div class="cap-card">
+        <svg class="cap-icon" viewBox="0 0 40 40" fill="none" stroke="#123832" stroke-width="1.4"><path d="M20 4v8M20 28v8M4 20h8M28 20h8"/><circle cx="20" cy="20" r="7"/></svg>
+        <div>
+          <h3>Partner co-development</h3>
+          <p>External research teams plug into our pipeline via API to run their own candidates through the platform.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="impact" class="impact">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2 style="color:var(--paper)">Measured in outcomes</h2>
+      <p class="sub" style="color:rgba(242,239,229,.65)">The platform's compounding advantage shows up in speed and precision — both are getting better every cycle.</p>
+    </div>
+    <div class="stats-grid reveal-stagger">
+      <div class="stat-item"><div class="num" data-count="6.4"><span class="val">0</span><span class="unit">×</span></div><div class="lbl">Faster candidate turnaround vs. traditional wet-lab discovery</div></div>
+      <div class="stat-item"><div class="num" data-count="52"><span class="val">0</span><span class="unit">k</span></div><div class="lbl">Sequence variants screened every week across active programs</div></div>
+      <div class="stat-item"><div class="num" data-count="18"><span class="val">0</span><span class="unit"></span></div><div class="lbl">Therapeutic programs currently in active development</div></div>
+      <div class="stat-item"><div class="num" data-count="99.7"><span class="val">0</span><span class="unit">%</span></div><div class="lbl">Correlation between model prediction and assay result</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="final-cta">
+  <div class="container">
+    <div class="eyebrow reveal" style="justify-content:center;">Let's build together</div>
+    <h2 class="reveal" style="margin-top:1.2rem;">Have a molecule worth <em>engineering</em>?</h2>
+    <p class="reveal">Whether you're a research team, a pharma partner, or an investor — the platform is built to plug in.</p>
+    <div class="final-actions reveal">
+      <a href="#" class="btn-primary">Book a platform walkthrough →</a>
+      <a href="#" class="btn-ghost">Read the technical whitepaper ↓</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="logo"><span class="logo-mark"></span>NUCLEA</div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h5>Platform</h5>
+          <a href="#technology">Technology</a>
+          <a href="#capabilities">Capabilities</a>
+          <a href="#impact">Impact</a>
+        </div>
+        <div class="footer-col">
+          <h5>Company</h5>
+          <a href="#about">About</a>
+          <a href="#">Careers</a>
+          <a href="#">Press</a>
+        </div>
+        <div class="footer-col">
+          <h5>Connect</h5>
+          <a href="#contact">Partner with us</a>
+          <a href="#">Contact</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Nuclea Biosciences. All rights reserved.</span>
+      <span>Engineered for research, not medical use.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ---------- reveal on scroll ----------
+const revealEls = document.querySelectorAll('.reveal, .reveal-stagger');
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+  });
+},{threshold:.15});
+revealEls.forEach(el=>io.observe(el));
+
+// ---------- count up stats ----------
+const statEls = document.querySelectorAll('.stat-item .num');
+const statIO = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const target = parseFloat(e.target.dataset.count);
+      const valEl = e.target.querySelector('.val');
+      const decimals = e.target.dataset.count.includes('.') ? 1 : 0;
+      let start = null; const dur = 1400;
+      function step(ts){
+        if(!start) start = ts;
+        const p = Math.min((ts-start)/dur, 1);
+        const eased = 1 - Math.pow(1-p, 3);
+        valEl.textContent = (target*eased).toFixed(decimals);
+        if(p<1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+      statIO.unobserve(e.target);
+    }
+  });
+},{threshold:.4});
+statEls.forEach(el=>statIO.observe(el));
+
+// ---------- DNA helix generator ----------
+(function(){
+  const group = document.getElementById('helixGroup');
+  const W = 420, H = 640, turns = 5, points = 90;
+  let pathA = [], pathB = [];
+  for(let i=0;i<=points;i++){
+    const t = i/points;
+    const y = t*H;
+    const angle = t*Math.PI*2*turns;
+    const x1 = W/2 + Math.sin(angle)*70;
+    const x2 = W/2 + Math.sin(angle+Math.PI)*70;
+    pathA.push([x1,y]); pathB.push([x2,y]);
+  }
+  function toPath(pts){
+    return pts.map((p,i)=> (i===0?'M':'L')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
+  }
+  const rungCount = 34;
+  let svg = '';
+  for(let i=0;i<rungCount;i++){
+    const idx = Math.floor(i/(rungCount-1)*points);
+    const [x1,y1] = pathA[idx]; const [x2,y2] = pathB[idx];
+    const op = 0.15 + 0.55*Math.abs(Math.sin(idx/points*Math.PI*turns));
+    svg += `<line class="rung" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#8A968F" stroke-width="1" opacity="${op.toFixed(2)}"/>`;
+  }
+  svg += `<path class="strand" d="${toPath(pathA)}" fill="none" stroke="url(#strandA)" stroke-width="3" stroke-linecap="round"/>`;
+  svg += `<path class="strand" d="${toPath(pathB)}" fill="none" stroke="url(#strandB)" stroke-width="3" stroke-linecap="round"/>`;
+  pathA.forEach((p,i)=>{ if(i%6===0) svg += `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3" fill="#4CE0B3"/>`; });
+  pathB.forEach((p,i)=>{ if(i%6===3) svg += `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3" fill="#E8A33D"/>`; });
+  group.innerHTML = svg;
+
+  // gentle rotation + parallax on scroll / pointer
+  const wrap = document.getElementById('helixWrap');
+  let rot = 0, targetRot = 0;
+  function animate(){
+    rot += (targetRot-rot)*0.06;
+    group.style.transform = `translate(210px,320px) rotate(${rot}deg) translate(-210px,-320px)`;
+    requestAnimationFrame(animate);
+  }
+  animate();
+  window.addEventListener('mousemove', (e)=>{
+    const cx = window.innerWidth/2;
+    targetRot = ((e.clientX-cx)/cx) * 8;
+  });
+  window.addEventListener('scroll', ()=>{
+    const sc = Math.min(window.scrollY/800, 1);
+    group.style.transformOrigin = '210px 320px';
+    wrap.style.transform = `translateY(${sc*40}px)`;
+    wrap.style.opacity = 1 - sc*0.6;
+  });
+})();
+
+// ---------- cell cluster (about section) ----------
+(function(){
+  const g = document.getElementById('cellCluster');
+  if(!g) return;
+  let svg='';
+  const cells = 14;
+  for(let i=0;i<cells;i++){
+    const cx = 40 + Math.random()*320;
+    const cy = 40 + Math.random()*420;
+    const r = 18 + Math.random()*46;
+    svg += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}" opacity="${(0.15+Math.random()*0.3).toFixed(2)}"/>`;
+  }
+  for(let i=0;i<40;i++){
+    const x1=Math.random()*400, y1=Math.random()*500;
+    const x2=x1+(Math.random()-0.5)*60, y2=y1+(Math.random()-0.5)*60;
+    svg += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" opacity="0.12"/>`;
+  }
+  g.innerHTML = svg;
+})();
+
+// ---------- pipeline row hover micro-interaction ----------
+document.querySelectorAll('.pipe-row').forEach(row=>{
+  row.addEventListener('mouseenter', ()=>{ row.style.paddingLeft = '1rem'; });
+  row.addEventListener('mouseleave', ()=>{ row.style.paddingLeft = '0'; });
+});
+</script>
+</body>
+</html>
